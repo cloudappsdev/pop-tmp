@@ -1,0 +1,17 @@
+@use "@angular/material" as mat;
+@use "./custom-palettes" as cp;
+
+$light-theme: mat.m2-define-light-theme(
+  (
+    color: (
+      primary: cp.$azure-blue,
+      accent: cp.$accent,
+      warn: cp.$warn,
+    ),
+    typography: mat.m2-define-typography-config(),
+    density: 0,
+  )
+);
+
+@include mat.core();
+@include mat.all-component-themes($light-theme);

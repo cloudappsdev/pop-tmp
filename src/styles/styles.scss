@@ -1,0 +1,25 @@
+/* You can add global styles to this file, and also import other style files */
+
+@use "@angular/material" as mat;
+@use "./light-theme" as light;
+@use "./dark-theme" as dark;
+@include mat.core();
+
+// or @include dark.theme(); depending on user preference
+// @include dark.dark-theme();
+
+// @include mat.all-component-themes(dark.$dark-theme);
+
+.darky {
+  @include mat.all-component-themes(dark.$dark-theme);
+  background-color: black;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
