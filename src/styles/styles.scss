@@ -1,0 +1,87 @@
+/* You can add global styles to this file, and also import other style files */
+
+@use "@angular/material" as mat;
+@use "sass:color";
+@use "_theme-colors.scss" as theme;
+
+@include mat.core();
+
+// Use the built-in azure palette as primary
+// $primary-palette: mat.define-palette(mat.$azure-palette);
+
+// Choose an accent/secondary palette (example: blue)
+// $accent-palette: mat.define-palette(mat.$blue-palette, 500, 300, 700);
+
+$custom-accent: (
+  0: #000000,
+  10: #33003d,
+  20: #4d0066,
+  25: #5f0080,
+  30: #730099,
+  35: #8700b3,
+  40: #9d00cc,
+  50: #b333e6,
+  60: #c966ff,
+  70: #db99ff,
+  80: #e6bfff,
+  90: #f0d9ff,
+  95: #f9ecff,
+  99: #fffbfe,
+  100: #ffffff,
+);
+
+$custom-background: (
+  status-bar: #021226,
+  app-bar: #04203b,
+  background: #011426,
+  hover: #052b46,
+  card: #062b42,
+  dialog: #052033,
+);
+
+$dark-foreground: (
+  base: white,
+  divider: rgba(255, 255, 255, 0.12),
+  disabled: rgba(255, 255, 255, 0.38),
+  hint: rgba(255, 255, 255, 0.5),
+);
+
+// Optionally build a dark background/foreground config with Material helpers
+$theme: mat.define-theme(
+  (
+    color: (
+      theme-type: dark,
+      primary: mat.$azure-palette,
+    ),
+  )
+);
+
+/* 
+$color: map.get($theme, "color");
+
+$colorForeground: map.set($colorForeground, "foreground", $dark-foreground);
+
+$color: map.set($color, "foreground", $colorForeground);
+
+// $colorBackground: map.set($colorBackground, "background", $backgroundColor);
+$colorBackground: map.set($colorBackground, "background", $custom-background);
+
+$color: map.set($color, "background", $colorBackground);
+
+$theme: map.set($theme, "color", $color);
+ */
+
+// Include the theme styles scoped to html so the whole app uses it
+html {
+  @include mat.all-component-themes($theme);
+  color-scheme: dark;
+  height: 100%;
+}
+
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
